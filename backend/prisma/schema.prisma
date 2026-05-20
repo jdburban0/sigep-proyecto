@@ -1,0 +1,110 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id              Int       @id @default(autoincrement())
+  tipoDocumento   String
+  numeroDocumento String    @unique
+  correo          String    @unique
+  password        String
+  rol             String    @default("SERVIDOR")
+  activo          Boolean   @default(true)
+  fechaFin        DateTime?
+  hojaVida        HojaVida?
+  createdAt       DateTime  @default(now())
+}
+
+model HojaVida {
+  id                   Int                  @id @default(autoincrement())
+  usuarioId            Int                  @unique
+  usuario              Usuario              @relation(fields: [usuarioId], references: [id])
+  primerNombre         String?
+  segundoNombre        String?
+  primerApellido       String?
+  segundoApellido      String?
+  fechaNacimiento      DateTime?
+  genero               String?
+  claseLicenciaMilitar String?
+  numeroLibretaMilitar String?
+  distritoMilitar      String?
+  esPEP                Boolean              @default(false)
+  foto                 String?
+  docIdentificacionUrl String?
+  libretaMilitarUrl    String?
+  grupoEtnico          String?
+  discapacidad         String?
+  tipoZona             String?
+  departamento         String?
+  municipio            String?
+  direccion            String?
+  complemento          String?
+  telefono             String?
+  telefonoCelular      String?
+  correoPersonal       String?
+  correoPersonal2      String?
+  esGerencia           Boolean              @default(false)
+  cargoDirectivo       String?
+  nivelCargoDirectivo  String?
+  dependenciaDirectivo String?
+  fechaInicioDirectivo DateTime?
+  fechaFinDirectivo    DateTime?
+  formacion            Formacion[]
+  experiencia          ExperienciaLaboral[]
+  updatedAt            DateTime             @updatedAt
+}
+
+model Formacion {
+  id                 Int       @id @default(autoincrement())
+  hojaVidaId         Int
+  hojaVida           HojaVida  @relation(fields: [hojaVidaId], references: [id])
+  nivelAcademico     String
+  nivelFormacion     String?
+  areaConocimiento   String?
+  pais               String?
+  institucion        String?
+  programaAcademico  String?
+  titulo             String?
+  semestresAprobados Int?
+  estadoEstudio      String?
+  fechaTerminacion   DateTime?
+  fechaGrado         DateTime?
+  estudioConvalidado Boolean   @default(false)
+  enElExterior       Boolean   @default(false)
+  documentoUrl       String?
+  tarjetaProfUrl     String?
+  verificadoTarjeta  Boolean   @default(false)
+  verificado         Boolean   @default(false)
+}
+
+model ExperienciaLaboral {
+  id               Int       @id @default(autoincrement())
+  hojaVidaId       Int
+  hojaVida         HojaVida  @relation(fields: [hojaVidaId], references: [id])
+  esDocente        Boolean   @default(false)
+  tipoInstitucion  String?
+  institucion      String?
+  pais             String?
+  departamento     String?
+  ciudad           String?
+  cargo            String?
+  areaConocimiento String?
+  tipoZona         String?
+  direccion        String?
+  nivelAcademico   String?
+  fechaIngreso     DateTime?
+  fechaRetiro      DateTime?
+  trabajoActual    Boolean   @default(false)
+  jornadaLaboral   String?
+  motivoRetiro     String?
+  documentoUrl     String?
+  verificado       Boolean   @default(false)
+  materia          String?
+  horasPromedioMes Int?
+  telefono         String?
+}
